@@ -1,14 +1,14 @@
 {
   "name": "superpowers",
-  "version": "6.3.0+codex.20260816143859",
-  "description": "An agentic skills framework & software development methodology that works: planning, TDD, debugging, and collaboration workflows.",
+  "version": "6.3.0+codex.20260819163058",
+  "description": "Superpowers with lightweight, risk-based TDD guardrails for Codex.",
   "author": {
     "name": "Jesse Vincent",
     "email": "jesse@fsck.com",
     "url": "https://github.com/obra"
   },
-  "homepage": "https://github.com/obra/superpowers",
-  "repository": "https://github.com/obra/superpowers",
+  "homepage": "https://github.com/Aca233/superpowers-lightweight-tdd",
+  "repository": "https://github.com/Aca233/superpowers-lightweight-tdd",
   "license": "MIT",
   "keywords": [
     "brainstorming",
@@ -22,9 +22,9 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Superpowers",
-    "shortDescription": "Planning, TDD, debugging, and delivery workflows for coding agents",
-    "longDescription": "Use Superpowers to guide agent work through brainstorming, implementation planning, test-driven development, systematic debugging, parallel execution, code review, and finish-the-branch workflows.",
+    "displayName": "Superpowers \u2014 Lightweight TDD",
+    "shortDescription": "Superpowers with lightweight, risk-based testing guardrails",
+    "longDescription": "An unofficial Superpowers fork that keeps its planning, debugging, collaboration, and delivery workflows while replacing strict universal TDD with focused, risk-based testing.",
     "developerName": "Jesse Vincent",
     "category": "Developer Tools",
     "capabilities": [

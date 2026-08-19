@@ -13,7 +13,7 @@ here:
 2. Every test exercises the real thing
 ```
 
-Strict TDD produces both naturally: a test written first and watched
+A regression-first test produces both naturally: a test written and watched
 failing against real code has already proven it can fail, and only earns
 a mock when the real dependency proves slow or external.
 

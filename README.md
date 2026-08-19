@@ -1,6 +1,33 @@
-# Superpowers
+# Superpowers — Lightweight TDD Fork
 
-Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.
+> [!IMPORTANT]
+> This is an unofficial fork of [obra/superpowers](https://github.com/obra/superpowers). It preserves the original MIT license and attribution while replacing the strict, universal TDD workflow with lightweight, risk-based testing guardrails.
+
+## What changed in this fork
+
+- Reproducible bugs: add one focused regression test when practical.
+- High-risk core logic: prefer test-first checks for important behavior.
+- Ordinary features: implementation may come first, followed by focused tests.
+- Large features: verify meaningful module boundaries instead of every implementation detail.
+- UI styling, documentation, configuration, generated code, prototypes, and trivial edits: automated tests are not mandatory.
+- Working implementation is never deleted merely because its test was written afterward.
+
+The main customization is in [`skills/test-driven-development/SKILL.md`](skills/test-driven-development/SKILL.md).
+
+## Install this fork in Codex
+
+```bash
+codex plugin marketplace add Aca233/superpowers-lightweight-tdd
+codex plugin add superpowers@superpowers-dev
+```
+
+Start a new Codex task after installation so the updated skill is loaded.
+
+---
+
+## Upstream documentation
+
+Superpowers is a software development methodology for coding agents, built on a set of composable skills and initial instructions that make sure the agent uses them.
 
 ## Table of Contents
 
@@ -32,11 +59,11 @@ Superpowers is a complete software development methodology for your coding agent
 
 ## How it works
 
-It starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it *doesn't* just jump into trying to write code. Instead, it steps back and asks you what you're really trying to do. 
+It starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it *doesn't* just jump into trying to write code. Instead, it steps back and asks you what you're really trying to do.
 
-Once it's teased a spec out of the conversation, it shows it to you in chunks short enough to actually read and digest. 
+Once it's teased a spec out of the conversation, it shows it to you in chunks short enough to actually read and digest.
 
-After you've signed off on the design, your agent puts together an implementation plan that's clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow. It emphasizes true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY. 
+After you've signed off on the design, your agent puts together an implementation plan that's clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow. This fork emphasizes risk-based testing, YAGNI (You Aren't Gonna Need It), and DRY.
 
 Next up, once you say "go", it launches a *subagent-driven-development* process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward. It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.
 
@@ -268,7 +295,7 @@ turn loses the bootstrap — start a fresh session if skills stop triggering.
 
 4. **subagent-driven-development** or **executing-plans** - Activates with plan. Dispatches fresh subagent per task with two-stage review (spec compliance, then code quality), or executes in batches with human checkpoints.
 
-5. **test-driven-development** - Activates during implementation. Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit. Deletes code written before tests.
+5. **test-driven-development** - Activates for reproducible bugs and high-risk core logic. Uses regression-first testing where it adds value and focused verification elsewhere.
 
 6. **requesting-code-review** - Activates between tasks. Reviews against plan, reports issues by severity. Critical issues block progress.
 
@@ -289,13 +316,13 @@ Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of t
 ### Skills Library
 
 **Testing**
-- **test-driven-development** - RED-GREEN-REFACTOR cycle (includes testing anti-patterns reference)
+- **test-driven-development** - Lightweight, risk-based testing guardrails
 
 **Debugging**
 - **systematic-debugging** - 4-phase root cause process (includes root-cause-tracing, defense-in-depth, condition-based-waiting techniques)
 - **verification-before-completion** - Ensure it's actually fixed
 
-**Collaboration** 
+**Collaboration**
 - **brainstorming** - Socratic design refinement
 - **writing-plans** - Detailed implementation plans
 - **executing-plans** - Batch execution with checkpoints
@@ -312,7 +339,7 @@ Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of t
 
 ## Philosophy
 
-- **Test-Driven Development** - Write tests first, always
+- **Risk-based testing** - Use test-first development where it materially reduces regression risk
 - **Systematic over ad-hoc** - Process over guessing
 - **Complexity reduction** - Simplicity as primary goal
 - **Evidence over claims** - Verify before declaring success
